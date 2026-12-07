@@ -18,20 +18,20 @@ window.RAYZEE = {
 
   // --- Mes montages -----------------------------------------------------------
   // Extraits de 3 minutes max, rangés dans assets/videos/.
-  // format : 'long' (16:9) ou 'short' (vertical). poster = image d'aperçu.
+  // format : 'long' (16:9) ou 'short' (vertical). poster = image d'aperçu. duration = durée affichée.
   // L'accueil tire au hasard 2 longs + 2 Shorts à chaque visite ;
   // la page videos.html les montre tous.
   videos: [
-    { format: 'long',  src: 'assets/videos/long-01.mp4',  poster: 'assets/videos/long-01.jpg' },
-    { format: 'long',  src: 'assets/videos/long-02.mp4',  poster: 'assets/videos/long-02.jpg' },
-    { format: 'long',  src: 'assets/videos/long-03.mp4',  poster: 'assets/videos/long-03.jpg' },
-    { format: 'long',  src: 'assets/videos/long-04.mp4',  poster: 'assets/videos/long-04.jpg' },
-    { format: 'long',  src: 'assets/videos/long-05.mp4',  poster: 'assets/videos/long-05.jpg' },
-    { format: 'long',  src: 'assets/videos/long-06.mp4',  poster: 'assets/videos/long-06.jpg' },
-    { format: 'long',  src: 'assets/videos/long-07.mp4',  poster: 'assets/videos/long-07.jpg' },
-    { format: 'long',  src: 'assets/videos/long-08.mp4',  poster: 'assets/videos/long-08.jpg' },
-    { format: 'short', src: 'assets/videos/short-01.mp4', poster: 'assets/videos/short-01.jpg' },
-    { format: 'short', src: 'assets/videos/short-02.mp4', poster: 'assets/videos/short-02.jpg' }
+    { format: 'long',  src: 'assets/videos/long-01.mp4',  poster: 'assets/videos/long-01.jpg',  duration: '3:00' },
+    { format: 'long',  src: 'assets/videos/long-02.mp4',  poster: 'assets/videos/long-02.jpg',  duration: '3:00' },
+    { format: 'long',  src: 'assets/videos/long-03.mp4',  poster: 'assets/videos/long-03.jpg',  duration: '3:00' },
+    { format: 'long',  src: 'assets/videos/long-04.mp4',  poster: 'assets/videos/long-04.jpg',  duration: '3:00' },
+    { format: 'long',  src: 'assets/videos/long-05.mp4',  poster: 'assets/videos/long-05.jpg',  duration: '0:18' },
+    { format: 'long',  src: 'assets/videos/long-06.mp4',  poster: 'assets/videos/long-06.jpg',  duration: '3:00' },
+    { format: 'long',  src: 'assets/videos/long-07.mp4',  poster: 'assets/videos/long-07.jpg',  duration: '3:00' },
+    { format: 'long',  src: 'assets/videos/long-08.mp4',  poster: 'assets/videos/long-08.jpg',  duration: '3:00' },
+    { format: 'short', src: 'assets/videos/short-01.mp4', poster: 'assets/videos/short-01.jpg', duration: '0:51' },
+    { format: 'short', src: 'assets/videos/short-02.mp4', poster: 'assets/videos/short-02.jpg', duration: '0:36' }
   ],
 
   // --- Avis -------------------------------------------------------------------
