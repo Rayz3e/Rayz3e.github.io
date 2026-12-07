@@ -13,19 +13,24 @@ Tout se modifie dans **`js/content.js`** :
 | Formulaire de contact → Google Sheet + e-mail | `formEndpoint` (voir `outils/GUIDE-google-sheet.md`) |
 | Formulaire de secours si `formEndpoint` est vide | `web3formsKey` (clé gratuite sur web3forms.com) |
 | Noms du bandeau | `clients` |
-| Vidéos longues | `longs` (`youtubeId` = code après `v=` dans le lien YouTube) |
-| Shorts | `shorts` (`src` = fichier dans `assets/shorts/`, ou `youtubeId`) |
+| Vidéos (accueil + page « Tous mes montages ») | `videos` : `format` `'long'` ou `'short'`, `src` = extrait dans `assets/videos/`, `poster` = image d'aperçu |
 | Avis | `testimonials` (`image` = capture dans `assets/avis/`, ou `text`) |
-| Bouton « Voir toutes les vidéos » | `allVideosUrl` |
 
 Un champ vide `''` est simplement ignoré : la carte Discord, la carte e-mail et la section Avis
 ne s'affichent que lorsqu'elles sont remplies.
 
-À compléter aussi : `mentions-legales.html` (nom, statut, e-mail).
+À compléter aussi : `mentions-legales.html` (nom et statut).
+
+## Ajouter une vidéo
+
+Coupe les 3 premières minutes en 720p (ffmpeg), range le `.mp4` et son image `.jpg` dans `assets/videos/`,
+puis ajoute une ligne dans `videos`. Un fichier doit rester sous 100 Mo (limite de GitHub).
 
 ## Structure
 
-- `index.html` : la page
+- `index.html` : la page d'accueil
+- `videos.html` : tous les montages (filtres Tout / Longs / Shorts)
 - `css/style.css` : le design (téléphone d'abord, puis tablette ≥ 768 px et ordinateur ≥ 1024 px)
-- `js/main.js` : carrousels, onglets, services qui défilent, copie, formulaire
+- `js/videos.js` : mosaïque de vidéos (tirage au hasard sur l'accueil)
+- `js/main.js` : menu, bandeau, services qui défilent, copie, formulaire
 - `assets/` : logo, favicon, vidéos et captures

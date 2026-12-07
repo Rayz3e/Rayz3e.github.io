@@ -5,8 +5,8 @@
 window.RAYZEE = {
 
   // --- Contact ---------------------------------------------------------------
-  email: '',                 // ton e-mail pro, ex : 'contact@rayzee.fr'
-  discordPseudo: '',         // ton pseudo Discord, ex : 'rayzee'
+  email: 'rayz3e.pro@gmail.com', // ton e-mail pro
+  discordPseudo: 'rayz3e',   // ton pseudo Discord
   discordUserId: '',         // optionnel : ton identifiant Discord (chiffres) pour ouvrir ton profil
   // URL Google Apps Script (…/exec) : demandes rangées dans ton Google Sheet + mail. Prioritaire.
   formEndpoint: 'https://script.google.com/macros/s/AKfycbxDpg60gQPCpP4QdVqdRF415feojK1BIGxc_Nze_5oWJ52v99jTUzxxiH74N_-zroKG/exec',
@@ -16,28 +16,22 @@ window.RAYZEE = {
   // --- Bandeau "Ils m'ont fait confiance" -------------------------------------
   clients: ['Legaasy', 'Hazim', 'Iza', 'Komiaa', 'Bramsbewz', 'Babouin roux'],
 
-  // --- Lien du bouton "Voir toutes les vidéos" (ex : ton dossier Google Drive) -
-  allVideosUrl: '',
-
-  // --- Longs formats (3 conseillés) -------------------------------------------
-  // youtubeId = la partie après "v=" dans le lien YouTube (ex : 'dQw4w9WgXcQ')
-  longs: [
-    { creator: 'Legaasy', title: '', youtubeId: '' },
-    { creator: 'Hazim',   title: '', youtubeId: '' },
-    { creator: 'Komiaa',  title: '', youtubeId: '' }
-  ],
-
-  // --- Shorts / TikTok --------------------------------------------------------
-  // Soit un fichier vidéo dans assets/shorts/ (src: 'assets/shorts/mon-short.mp4'),
-  // soit un Short YouTube (youtubeId: 'xxxxxxxxxxx').
-  // poster = image de couverture optionnelle (assets/shorts/mon-short.jpg)
-  shorts: [
-    { creator: 'Legaasy',      src: '', youtubeId: '', poster: '' },
-    { creator: 'Iza',          src: '', youtubeId: '', poster: '' },
-    { creator: 'Komiaa',       src: '', youtubeId: '', poster: '' },
-    { creator: 'Bramsbewz',    src: '', youtubeId: '', poster: '' },
-    { creator: 'Hazim',        src: '', youtubeId: '', poster: '' },
-    { creator: 'Babouin roux', src: '', youtubeId: '', poster: '' }
+  // --- Mes montages -----------------------------------------------------------
+  // Extraits de 3 minutes max, rangés dans assets/videos/.
+  // format : 'long' (16:9) ou 'short' (vertical). poster = image d'aperçu.
+  // L'accueil tire au hasard 2 longs + 2 Shorts à chaque visite ;
+  // la page videos.html les montre tous.
+  videos: [
+    { format: 'long',  src: 'assets/videos/long-01.mp4',  poster: 'assets/videos/long-01.jpg' },
+    { format: 'long',  src: 'assets/videos/long-02.mp4',  poster: 'assets/videos/long-02.jpg' },
+    { format: 'long',  src: 'assets/videos/long-03.mp4',  poster: 'assets/videos/long-03.jpg' },
+    { format: 'long',  src: 'assets/videos/long-04.mp4',  poster: 'assets/videos/long-04.jpg' },
+    { format: 'long',  src: 'assets/videos/long-05.mp4',  poster: 'assets/videos/long-05.jpg' },
+    { format: 'long',  src: 'assets/videos/long-06.mp4',  poster: 'assets/videos/long-06.jpg' },
+    { format: 'long',  src: 'assets/videos/long-07.mp4',  poster: 'assets/videos/long-07.jpg' },
+    { format: 'long',  src: 'assets/videos/long-08.mp4',  poster: 'assets/videos/long-08.jpg' },
+    { format: 'short', src: 'assets/videos/short-01.mp4', poster: 'assets/videos/short-01.jpg' },
+    { format: 'short', src: 'assets/videos/short-02.mp4', poster: 'assets/videos/short-02.jpg' }
   ],
 
   // --- Avis -------------------------------------------------------------------

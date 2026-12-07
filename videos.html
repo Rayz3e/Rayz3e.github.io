@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tous mes montages — Rayzee</title>
+<meta name="description" content="Tous les montages de Rayzee : longs formats YouTube, Shorts et TikTok pour créateurs de divertissement et d'humour.">
+<meta name="theme-color" content="#0A0A0F">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@800&family=Unbounded:wght@700;800&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<header class="site-header">
+  <div class="container header-row">
+    <a class="logo" href="index.html" aria-label="Rayzee, retour à l'accueil">
+      <svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><use href="#logo-mark"></use></svg>
+      <span>Rayzee</span>
+    </a>
+    <div class="header-actions">
+      <a class="btn btn-ghost btn-sm" href="index.html">← Accueil</a>
+      <a class="btn btn-primary btn-sm" href="index.html#contact">Contact</a>
+    </div>
+  </div>
+</header>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo-mark" viewBox="0 0 64 64"><rect x="4" y="12" width="40" height="13" rx="5" fill="#F5F3FF"/><rect x="16" y="29" width="44" height="13" rx="5" fill="#A78BFA"/><rect x="8" y="46" width="34" height="13" rx="5" fill="#6D28D9"/><path d="M25 0h12v6l-6 6-6-6z" fill="#22D3EE"/><rect x="30" y="10" width="2" height="54" fill="#22D3EE"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></symbol>
+</svg>
+
+<main id="contenu">
+  <section class="works">
+    <div class="container stack">
+      <div class="works-page-head">
+        <div class="section-title">
+          <span class="eyebrow">Portfolio · <span id="works-count"></span></span>
+          <h1>Tous mes montages</h1>
+          <p class="muted works-note">Longs formats et Shorts, extraits de 3 minutes maximum.</p>
+        </div>
+        <div class="filters" role="group" aria-label="Filtrer les montages">
+          <button type="button" data-filter="all" aria-pressed="true">Tout</button>
+          <button type="button" data-filter="long" aria-pressed="false">Longs formats</button>
+          <button type="button" data-filter="short" aria-pressed="false">Shorts</button>
+        </div>
+      </div>
+      <div class="works-list" id="works-all"></div>
+      <div class="works-cta">
+        <p class="muted">Un projet en tête ?</p>
+        <a class="btn btn-primary" href="index.html#contact">Parlons de ta vidéo</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-row">
+    <span class="logo logo-sm"><svg width="24" height="24" viewBox="0 0 64 64" aria-hidden="true"><use href="#logo-mark"></use></svg><span>Rayzee</span></span>
+    <span>Montage vidéo · Divertissement &amp; Humour</span>
+    <a class="link-muted" href="mentions-legales.html">Mentions légales</a>
+  </div>
+</footer>
+
+<script src="js/content.js"></script>
+<script src="js/videos.js"></script>
+</body>
+</html>
