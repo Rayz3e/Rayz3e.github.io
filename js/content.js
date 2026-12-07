@@ -8,7 +8,7 @@ window.RAYZEE = {
   email: '',                 // ton e-mail pro, ex : 'contact@rayzee.fr'
   discordPseudo: '',         // ton pseudo Discord, ex : 'rayzee'
   discordUserId: '',         // optionnel : ton identifiant Discord (chiffres) pour ouvrir ton profil
-  web3formsKey: '',          // clé gratuite sur https://web3forms.com (envoie le formulaire sur ton e-mail)
+  web3formsKey: 'daacb7ce-1ea8-458a-9c64-8b9e57e1bd47',        // clé gratuite sur https://web3forms.com (envoie le formulaire sur ton e-mail)
 
   // --- Bandeau "Ils m'ont fait confiance" -------------------------------------
   clients: ['Legaasy', 'Hazim', 'Iza', 'Komiaa', 'Bramsbewz', 'Babouin roux'],
