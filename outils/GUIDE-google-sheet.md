@@ -15,7 +15,8 @@ Il faut environ 10 minutes.
 2. Efface tout le code présent dans l'éditeur.
 3. Ouvre le fichier `outils/google-apps-script.gs` (dans ton dossier `Documents\Rayz3e.github.io`), copie **tout** son contenu et colle-le dans l'éditeur.
 4. Optionnel : pour recevoir les mails sur une autre adresse que celle de ton compte Google, écris-la entre les guillemets de `EMAIL_NOTIFICATION = ''`.
-5. Clique sur l'icône **Enregistrer** (la disquette).
+5. Si le script a été créé à part (sans passer par **Extensions → Apps Script**), écris l'identifiant du Sheet dans `ID_SHEET`. C'est la partie de son adresse entre `/d/` et `/edit`.
+6. Clique sur l'icône **Enregistrer** (la disquette).
 
 ## 3. Lancer l'installation (une seule fois)
 1. En haut de l'éditeur, choisis la fonction **`installer`** dans la liste déroulante, puis clique sur **Exécuter**.

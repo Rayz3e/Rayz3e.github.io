@@ -8,8 +8,10 @@ window.RAYZEE = {
   email: '',                 // ton e-mail pro, ex : 'contact@rayzee.fr'
   discordPseudo: '',         // ton pseudo Discord, ex : 'rayzee'
   discordUserId: '',         // optionnel : ton identifiant Discord (chiffres) pour ouvrir ton profil
-  formEndpoint: '',          // URL Google Apps Script (…/exec) : demandes rangées dans ton Google Sheet + mail. Prioritaire.
-  web3formsKey: 'daacb7ce-1ea8-458a-9c64-8b9e57e1bd47', // utilisé seulement si formEndpoint est vide        // clé gratuite sur https://web3forms.com (envoie le formulaire sur ton e-mail)
+  // URL Google Apps Script (…/exec) : demandes rangées dans ton Google Sheet + mail. Prioritaire.
+  formEndpoint: 'https://script.google.com/macros/s/AKfycbxDpg60gQPCpP4QdVqdRF415feojK1BIGxc_Nze_5oWJ52v99jTUzxxiH74N_-zroKG/exec',
+  // Secours, utilisé seulement si formEndpoint est vide (clé gratuite sur https://web3forms.com)
+  web3formsKey: 'daacb7ce-1ea8-458a-9c64-8b9e57e1bd47',
 
   // --- Bandeau "Ils m'ont fait confiance" -------------------------------------
   clients: ['Legaasy', 'Hazim', 'Iza', 'Komiaa', 'Bramsbewz', 'Babouin roux'],

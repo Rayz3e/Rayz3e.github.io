@@ -11,6 +11,14 @@ const EMAIL_NOTIFICATION = '';
 // Nom de l'onglet du Google Sheet où les demandes sont rangées.
 const NOM_ONGLET = 'Demandes';
 
+// Identifiant du Google Sheet : la partie entre /d/ et /edit dans son adresse.
+// Indispensable si le script a été créé à part (sinon, laisse vide).
+const ID_SHEET = '';
+
+function classeur() {
+  return ID_SHEET ? SpreadsheetApp.openById(ID_SHEET) : SpreadsheetApp.getActiveSpreadsheet();
+}
+
 const ENTETES = ['Date', 'Pseudo', 'E-mail', 'Type de projet', 'Message', 'Statut'];
 
 /** Reçoit chaque envoi du formulaire du site. */
@@ -46,7 +54,7 @@ function doPost(e) {
         'Type de projet : ' + type + '\n\n' +
         'Message :\n' + message + '\n\n' +
         '— Réponds directement à ce mail pour écrire à ' + pseudo + '.\n' +
-        'Toutes les demandes : ' + SpreadsheetApp.getActiveSpreadsheet().getUrl()
+        'Toutes les demandes : ' + classeur().getUrl()
     });
 
     return reponse({ success: true });
@@ -73,17 +81,17 @@ function installer() {
     EMAIL_NOTIFICATION || Session.getEffectiveUser().getEmail(),
     'Portfolio Rayzee — installation réussie',
     'Le script est prêt. Les prochaines demandes du formulaire arriveront ici et dans ton Google Sheet :\n' +
-      SpreadsheetApp.getActiveSpreadsheet().getUrl()
+      classeur().getUrl()
   );
 }
 
 // ---------------------------------------------------------------------------
 
 function onglet() {
-  const classeur = SpreadsheetApp.getActiveSpreadsheet();
-  let feuille = classeur.getSheetByName(NOM_ONGLET);
+  const fichier = classeur();
+  let feuille = fichier.getSheetByName(NOM_ONGLET);
   if (!feuille) {
-    feuille = classeur.insertSheet(NOM_ONGLET);
+    feuille = fichier.insertSheet(NOM_ONGLET);
     feuille.appendRow(ENTETES);
     feuille.getRange(1, 1, 1, ENTETES.length).setFontWeight('bold').setBackground('#EDE9FE');
     feuille.setFrozenRows(1);
