@@ -31,7 +31,8 @@ window.RAYZEE = {
     { format: 'long',  src: 'assets/videos/long-07.mp4',  poster: 'assets/videos/long-07.jpg',  duration: '3:00' },
     { format: 'long',  src: 'assets/videos/long-08.mp4',  poster: 'assets/videos/long-08.jpg',  duration: '3:00' },
     { format: 'short', src: 'assets/videos/short-01.mp4', poster: 'assets/videos/short-01.jpg', duration: '0:51' },
-    { format: 'short', src: 'assets/videos/short-02.mp4', poster: 'assets/videos/short-02.jpg', duration: '0:36' }
+    { format: 'short', src: 'assets/videos/short-02.mp4', poster: 'assets/videos/short-02.jpg', duration: '0:36' },
+    { format: 'short', src: 'assets/videos/short-03.mp4', poster: 'assets/videos/short-03.jpg', duration: '0:29' }
   ],
 
   // --- Avis -------------------------------------------------------------------

@@ -52,38 +52,6 @@
     return box;
   }
 
-  /* Bloc « mosaïque » : un Short | deux longs empilés | un Short */
-  function mosaic(l1, l2, s1, s2) {
-    var m = document.createElement('div');
-    m.className = 'mosaic';
-    var col = document.createElement('div');
-    col.className = 'mosaic-longs';
-    col.appendChild(card(l1));
-    col.appendChild(card(l2));
-    m.appendChild(card(s1));
-    m.appendChild(col);
-    m.appendChild(card(s2));
-    return m;
-  }
-
-  function render(box, longs, shorts) {
-    box.innerHTML = '';
-    longs = longs.slice(); shorts = shorts.slice();
-    while (longs.length >= 2 && shorts.length >= 2) {
-      box.appendChild(mosaic(longs.shift(), longs.shift(), shorts.shift(), shorts.shift()));
-    }
-    if (longs.length) {
-      var gl = document.createElement('div'); gl.className = 'grid-longs';
-      longs.forEach(function (v) { gl.appendChild(card(v)); });
-      box.appendChild(gl);
-    }
-    if (shorts.length) {
-      var gs = document.createElement('div'); gs.className = 'grid-shorts';
-      shorts.forEach(function (v) { gs.appendChild(card(v)); });
-      box.appendChild(gs);
-    }
-  }
-
   /* Accueil : un écran de lecture + une timeline de 4 clips
      (2 longs + 2 Shorts différents à chaque visite). */
   function studio(box, picks) {
@@ -165,23 +133,51 @@
     if (picks.length) studio(home, picks);
   }
 
-  /* Page « Tous mes montages » */
+  /* Page « Tous mes montages » : un seul mur, longs et Shorts mélangés.
+     Chaque vidéo va dans la colonne la plus courte (effet « masonry »). */
   var page = document.getElementById('works-all');
   if (page) {
-    var L = shuffle(LONGS), S = shuffle(SHORTS);
-    var filters = Array.prototype.slice.call(document.querySelectorAll('[data-filter]'));
+    var L = shuffle(LONGS), S = shuffle(SHORTS), list = [];
+    var total = L.length + S.length;
+    // Répartit les Shorts régulièrement au milieu des longs formats.
+    var slots = S.map(function (_, i) { return Math.floor((i + 0.5) * total / S.length); });
+    for (var k = 0; k < total; k++) list.push(slots.indexOf(k) !== -1 ? S.shift() : (L.shift() || S.shift()));
+    var items = list.map(card);
     var count = document.getElementById('works-count');
-    function apply(f) {
-      cards.forEach(function (v) { v.pause(); });
-      cards = [];
-      if (f === 'long') render(page, L, []);
-      else if (f === 'short') render(page, [], S);
-      else render(page, L, S);
-      var n = f === 'long' ? L.length : f === 'short' ? S.length : L.length + S.length;
-      if (count) count.textContent = n + ' montage' + (n > 1 ? 's' : '');
-      filters.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.filter === f ? 'true' : 'false'); });
+    if (count) count.textContent = total + ' montage' + (total > 1 ? 's' : '');
+    var cols = 0;
+    function layout() {
+      var n = window.innerWidth >= 1024 ? 3 : window.innerWidth >= 600 ? 2 : 1;
+      if (n === cols) return;
+      cols = n;
+      page.innerHTML = '';
+      var colEls = [], heights = [];
+      for (var c = 0; c < n; c++) {
+        var col = document.createElement('div');
+        col.className = 'wall-col';
+        page.appendChild(col);
+        colEls.push(col); heights.push(0);
+      }
+      if (n === 1) { items.forEach(function (box) { colEls[0].appendChild(box); }); return; }
+      // 1) Shorts répartis à tour de rôle dans les colonnes ; 2) longs dans la colonne la plus courte.
+      var groups = colEls.map(function () { return { shorts: [], longs: [] }; });
+      var si = 0;
+      items.forEach(function (box, i) {
+        if (list[i].format === 'short') { var j = si++ % n; groups[j].shorts.push(box); heights[j] += 16 / 9 + 0.08; }
+      });
+      items.forEach(function (box, i) {
+        if (list[i].format === 'short') return;
+        var j = heights.indexOf(Math.min.apply(null, heights));
+        groups[j].longs.push(box); heights[j] += 9 / 16 + 0.08;
+      });
+      // 3) Dans chaque colonne, le Short est placé à une hauteur différente pour un rendu décalé.
+      groups.forEach(function (g, j) {
+        var seq = g.longs.slice();
+        g.shorts.forEach(function (s, k) { seq.splice(Math.min(seq.length, (j + k * 2) % (seq.length + 1)), 0, s); });
+        seq.forEach(function (box) { colEls[j].appendChild(box); });
+      });
     }
-    filters.forEach(function (b) { b.addEventListener('click', function () { apply(b.dataset.filter); }); });
-    apply('all');
+    layout();
+    window.addEventListener('resize', layout);
   }
 })();

@@ -29,8 +29,8 @@ puis ajoute une ligne dans `videos`. Un fichier doit rester sous 100 Mo (limite 
 ## Structure
 
 - `index.html` : la page d'accueil
-- `videos.html` : tous les montages (filtres Tout / Longs / Shorts)
+- `videos.html` : tous les montages, longs et Shorts mélangés sur un seul mur
 - `css/style.css` : le design (téléphone d'abord, puis tablette ≥ 768 px et ordinateur ≥ 1024 px)
-- `js/videos.js` : mosaïque de vidéos (tirage au hasard sur l'accueil)
+- `js/videos.js` : lecteur + timeline de l'accueil (tirage au hasard) et mur de la page videos.html
 - `js/main.js` : menu, bandeau, services qui défilent, copie, formulaire
 - `assets/` : logo, favicon, vidéos et captures
