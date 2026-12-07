@@ -1,5 +1,238 @@
 <!DOCTYPE html>
-<html>
-<head><meta charset="utf-8"><title>Site</title></head>
-<body><h1>En ligne</h1></body>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rayzee — Monteur vidéo divertissement &amp; humour</title>
+<meta name="description" content="Rayzee, monteur vidéo spécialisé dans le divertissement et l'humour : montage YouTube long format, Shorts, TikTok, Reels, dérushage et sound design pour créateurs de contenu.">
+<meta name="theme-color" content="#0A0A0F">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Rayzee — Monteur vidéo divertissement &amp; humour">
+<meta property="og:description" content="Du rythme, des rires, et une audience qui reste. Montage YouTube, Shorts et TikTok pour créateurs.">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@800&family=Unbounded:wght@700;800&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<header class="site-header">
+  <div class="container header-row">
+    <a class="logo" href="#top" aria-label="Rayzee, retour en haut">
+      <svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><use href="#logo-mark"></use></svg>
+      <span>Rayzee</span>
+    </a>
+    <nav class="nav-desktop" aria-label="Navigation principale">
+      <a href="#montages">Montages</a>
+      <a href="#a-propos">À propos</a>
+      <a href="#services">Services</a>
+      <a href="#avis" data-avis-link>Avis</a>
+      <a href="#faq">FAQ</a>
+      <a class="btn btn-primary btn-pill" href="#contact">Contact</a>
+    </nav>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="menu-mobile" aria-label="Ouvrir le menu">
+      <svg class="i-open" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <svg class="i-close" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <nav id="menu-mobile" class="nav-mobile" aria-label="Navigation mobile" hidden>
+    <a href="#montages">Montages</a>
+    <a href="#a-propos">À propos</a>
+    <a href="#services">Services</a>
+    <a href="#avis" data-avis-link>Avis</a>
+    <a href="#faq">FAQ</a>
+    <a class="btn btn-primary" href="#contact">Contact</a>
+  </nav>
+</header>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo-mark" viewBox="0 0 64 64"><rect x="4" y="12" width="40" height="13" rx="5" fill="#F5F3FF"/><rect x="16" y="29" width="44" height="13" rx="5" fill="#A78BFA"/><rect x="8" y="46" width="34" height="13" rx="5" fill="#6D28D9"/><path d="M25 0h12v6l-6 6-6-6z" fill="#22D3EE"/><rect x="30" y="10" width="2" height="54" fill="#22D3EE"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<main id="contenu">
+
+  <section id="top" class="hero">
+    <div class="container hero-inner">
+      <p class="badge"><span class="dot"></span>Monteur vidéo · Divertissement &amp; Humour</p>
+      <h1>Du rythme, des rires, <span class="accent">et une audience qui reste.</span></h1>
+      <p class="hero-text">Je suis Rayzee, monteur vidéo spécialisé dans le divertissement et l'humour. Mon rôle : m'adapter à ta chaîne, à ton humour et à ton public. Mon objectif est simple : t'aider à publier les meilleures vidéos possibles, celles qui te ressemblent et que ton audience a envie de regarder.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="#montages">Voir mes montages</a>
+        <a class="btn btn-ghost" href="#contact">Me contacter</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="clients" aria-label="Créateurs avec qui j'ai travaillé">
+    <p class="eyebrow-center">Ils m'ont fait confiance</p>
+    <div class="band">
+      <div class="band-track" id="band-track"></div>
+    </div>
+  </section>
+
+  <section id="montages" class="works">
+    <div class="container stack">
+      <div class="works-head">
+        <div class="section-title">
+          <span class="eyebrow">Portfolio</span>
+          <h2>Mes montages</h2>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Format des vidéos">
+          <button role="tab" id="tab-longs" aria-controls="panel-longs" aria-selected="true">Longs formats</button>
+          <button role="tab" id="tab-shorts" aria-controls="panel-shorts" aria-selected="false" tabindex="-1">Shorts / TikTok</button>
+        </div>
+      </div>
+      <div id="panel-longs" role="tabpanel" aria-labelledby="tab-longs">
+        <div class="longs" id="longs"></div>
+      </div>
+      <div id="panel-shorts" role="tabpanel" aria-labelledby="tab-shorts" hidden>
+        <div class="shorts-wrap">
+          <div class="shorts-track" id="shorts-track"></div>
+        </div>
+      </div>
+      <a class="btn btn-ghost btn-center" id="all-videos" href="#" target="_blank" rel="noopener" hidden>Voir toutes les vidéos →</a>
+    </div>
+  </section>
+
+  <section id="a-propos" class="about">
+    <div class="container about-grid">
+      <div class="card about-id">
+        <div class="avatar"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#logo-mark"></use></svg></div>
+        <div class="about-name">
+          <strong>Rayzee</strong>
+          <span>Monteur vidéo depuis septembre 2025</span>
+        </div>
+        <div class="tools">
+          <span class="tools-label">Mes outils</span>
+          <div class="tools-list">
+            <span class="tool"><span class="tool-ico" style="color:#9999FF">Pr</span>Premiere Pro</span>
+            <span class="tool"><span class="tool-ico" style="color:#D291FF">Ae</span>After Effects</span>
+          </div>
+        </div>
+      </div>
+      <div class="card about-text">
+        <span class="eyebrow">Qui je suis</span>
+        <h2>J'ai grandi avec YouTube. Aujourd'hui, je monte pour ceux qui le font vivre.</h2>
+        <p>J'ai appris le montage en autodidacte, avec une idée simple : monter les vidéos que j'aurais envie de regarder. Le bon timing sur une vanne, le cut au bon moment, le détail qui relance l'attention.</p>
+        <dl class="qualities">
+          <div><dt>Adaptation</dt><dd>Ton style, ton humour, ta cible : je m'aligne sur ta chaîne.</dd></div>
+          <div><dt>Organisation</dt><dd>Rushs rangés, retours suivis, rien ne se perd.</dd></div>
+          <div><dt>Efficacité</dt><dd>Des délais tenus pour que tu publies quand tu l'as prévu.</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section id="services" class="services">
+    <div class="container stack">
+      <div class="section-title">
+        <span class="eyebrow">Services</span>
+        <h2>Ce que je fais pour toi</h2>
+      </div>
+      <div class="svc-box">
+        <div class="svc-panels" id="svc-panels" aria-live="polite"></div>
+        <div class="svc-chapters" id="svc-chapters" role="tablist" aria-label="Services"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="avis" class="testimonials" hidden>
+    <div class="container stack">
+      <div class="section-title">
+        <span class="eyebrow">Avis</span>
+        <h2>Ce qu'en disent les créateurs</h2>
+      </div>
+      <div class="testi-grid" id="testi-grid"></div>
+    </div>
+  </section>
+
+  <section id="faq" class="faq">
+    <div class="container faq-grid">
+      <div class="section-title">
+        <span class="eyebrow">FAQ</span>
+        <h2>Les questions qu'on me pose souvent</h2>
+        <p class="muted">Une autre question ? <a class="link" href="#contact">Écris-moi</a>.</p>
+      </div>
+      <div class="faq-list">
+        <details open>
+          <summary>Comment je t'envoie mes rushs ?</summary>
+          <p>Par Google Drive, WeTransfer ou le lien de ton choix. Je m'occupe du reste.</p>
+        </details>
+        <details>
+          <summary>Combien ça coûte ?</summary>
+          <p>Chaque projet est différent : on en parle ensemble et je te fais une proposition sur mesure.</p>
+        </details>
+        <details>
+          <summary>Tu peux suivre le style de ma chaîne ?</summary>
+          <p>Oui, c'est mon point fort. Envoie-moi 2 ou 3 vidéos de référence et je m'aligne.</p>
+        </details>
+        <details>
+          <summary>Tu travailles sur un projet ponctuel ou sur le long terme ?</summary>
+          <p>Ça dépend de ce dont tu as besoin : je peux monter une vidéo ponctuelle comme t'accompagner sur la durée. Travailler sur le long terme avec un créateur me permet de connaître sa chaîne, son style, et l'objectif devient de t'aider à faire grandir ta chaîne vidéo après vidéo.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="container contact-grid">
+      <div class="contact-side">
+        <span class="eyebrow">Contact</span>
+        <h2>Une vidéo à monter ? Parlons-en.</h2>
+        <p class="muted">Envoie-moi ton projet, je te réponds rapidement avec une proposition adaptée.</p>
+        <div class="contact-card" id="discord-card">
+          <span class="contact-ico" style="background:#5865F2"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span>
+          <div class="contact-info"><span>Discord</span><strong id="discord-pseudo"></strong></div>
+          <a class="btn btn-ghost btn-sm" id="discord-btn" href="#" target="_blank" rel="noopener">Ajouter</a>
+        </div>
+        <div class="contact-card" id="mail-card">
+          <span class="contact-ico" style="background:#7C3AED"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 6l9 7 9-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span>
+          <div class="contact-info"><span>E-mail pro</span><strong id="mail-text"></strong></div>
+          <button class="btn btn-primary btn-sm" id="mail-btn" type="button">Copier</button>
+        </div>
+      </div>
+      <form class="card form" id="contact-form" novalidate>
+        <div class="form-row">
+          <label>Nom / Pseudo<input name="name" type="text" autocomplete="nickname" placeholder="Ton pseudo" required></label>
+          <label>Ton e-mail<input name="email" type="email" autocomplete="email" placeholder="toi@exemple.com" required></label>
+        </div>
+        <label>Type de projet
+          <select name="type_de_projet">
+            <option>Montage long format (YouTube)</option>
+            <option>Shorts / TikTok / Reels</option>
+            <option>Dérushage</option>
+            <option>Sound design</option>
+            <option>Autre</option>
+          </select>
+        </label>
+        <label>Ton projet<textarea name="message" rows="5" placeholder="Ta chaîne, le type de vidéo, tes délais..." required></textarea></label>
+        <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn btn-primary btn-block" type="submit">Envoyer ma demande</button>
+        <p class="form-status" id="form-status" role="status"></p>
+        <p class="form-note">En envoyant ce formulaire, tu acceptes que ton pseudo et ton e-mail soient utilisés uniquement pour te répondre. <a class="link" href="mentions-legales.html">En savoir plus</a></p>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-row">
+    <span class="logo logo-sm"><svg width="24" height="24" viewBox="0 0 64 64" aria-hidden="true"><use href="#logo-mark"></use></svg><span>Rayzee</span></span>
+    <span>Montage vidéo · Divertissement &amp; Humour · © <span id="year">2026</span></span>
+    <a class="link-muted" href="mentions-legales.html">Mentions légales</a>
+  </div>
+</footer>
+
+<script src="js/content.js"></script>
+<script src="js/main.js"></script>
+</body>
 </html>
