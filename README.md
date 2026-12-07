@@ -10,7 +10,8 @@ Tout se modifie dans **`js/content.js`** :
 |---|---|
 | E-mail pro affiché (bouton Copier) | `email` |
 | Pseudo Discord / bouton Ajouter | `discordPseudo`, `discordUserId` |
-| Formulaire de contact → ton e-mail | `web3formsKey` (clé gratuite sur web3forms.com) |
+| Formulaire de contact → Google Sheet + e-mail | `formEndpoint` (voir `outils/GUIDE-google-sheet.md`) |
+| Formulaire de secours si `formEndpoint` est vide | `web3formsKey` (clé gratuite sur web3forms.com) |
 | Noms du bandeau | `clients` |
 | Vidéos longues | `longs` (`youtubeId` = code après `v=` dans le lien YouTube) |
 | Shorts | `shorts` (`src` = fichier dans `assets/shorts/`, ou `youtubeId`) |

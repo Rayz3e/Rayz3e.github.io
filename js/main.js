@@ -279,21 +279,24 @@
     invalid.forEach(function (f) { f.setAttribute('aria-invalid', 'true'); });
     if (invalid.length) { setStatus('Remplis ton pseudo, un e-mail valide et ton projet.', 'err'); invalid[0].focus(); return; }
     if (F.botcheck.checked) return;
-    if (!C.web3formsKey) { setStatus('Le formulaire n’est pas encore activé. Contacte-moi par e-mail ou sur Discord en attendant.', 'err'); return; }
+    var endpoint = String(C.formEndpoint || '').trim();
+    if (!endpoint && !C.web3formsKey) { setStatus('Le formulaire n’est pas encore activé. Contacte-moi par e-mail ou sur Discord en attendant.', 'err'); return; }
     var btn = form.querySelector('button[type="submit"]');
     btn.disabled = true; setStatus('Envoi en cours…');
-    fetch('https://api.web3forms.com/submit', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({
-        access_key: C.web3formsKey,
-        subject: 'Nouveau projet via le portfolio — ' + name,
-        from_name: 'Portfolio Rayzee',
-        name: name, email: email,
-        type_de_projet: F.type_de_projet.value,
-        message: message
-      })
-    }).then(function (r) { return r.json(); }).then(function (data) {
+    var fields = { name: name, email: email, type_de_projet: F.type_de_projet.value, message: message };
+    var request = endpoint
+      // Google Apps Script : envoi « simple » (sans pré-vérification CORS), réponse JSON lisible.
+      ? fetch(endpoint, { method: 'POST', body: new URLSearchParams(fields) })
+      : fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(Object.assign({
+            access_key: C.web3formsKey,
+            subject: 'Nouveau projet via le portfolio — ' + name,
+            from_name: 'Portfolio Rayzee'
+          }, fields))
+        });
+    request.then(function (r) { return r.json(); }).then(function (data) {
       if (data && data.success) { form.reset(); setStatus('Merci ! Ta demande est bien envoyée, je te réponds rapidement.', 'ok'); }
       else setStatus('L’envoi a échoué. Réessaie ou écris-moi directement par e-mail.', 'err');
     }).catch(function () {
