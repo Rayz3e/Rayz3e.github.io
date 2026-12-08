@@ -195,4 +195,39 @@
   });
 
   $('#year').textContent = new Date().getFullYear();
+
+  /* Avatars pixel : apparition quand on arrive dessus + petite bulle */
+  var buddies = $$('.buddy');
+  function talk(b, ms) {
+    b.classList.add('talk');
+    clearTimeout(b._t);
+    b._t = setTimeout(function () { b.classList.remove('talk'); }, ms || 3000);
+  }
+  buddies.forEach(function (b) {
+    var img = $('img', b);
+    img.addEventListener('mouseenter', function () { talk(b, 2400); });
+    img.addEventListener('click', function () { talk(b, 2400); });
+  });
+  if (buddies.length && 'IntersectionObserver' in window) {
+    document.documentElement.classList.add('buddies-on');
+    var seen = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var b = e.target;
+        b.classList.add('in');
+        setTimeout(function () { talk(b, 3400); }, reduceMotion ? 0 : 800);
+        seen.unobserve(b);
+      });
+    }, { threshold: 0.6 });
+    buddies.forEach(function (b) { seen.observe(b); });
+  }
+  // Montages : il réagit quand une vidéo se lance.
+  var stageBuddy = $('.buddy-assis');
+  if (stageBuddy) {
+    document.addEventListener('play', function (e) {
+      if (!e.target.closest || !e.target.closest('#works-home')) return;
+      $('.bubble', stageBuddy).textContent = 'Bon visionnage 🍿';
+      talk(stageBuddy, 2600);
+    }, true);
+  }
 })();
