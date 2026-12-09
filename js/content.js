@@ -33,15 +33,5 @@ window.RAYZEE = {
     { format: 'short', src: 'assets/videos/short-01.mp4', poster: 'assets/videos/short-01.jpg', duration: '0:51' },
     { format: 'short', src: 'assets/videos/short-02.mp4', poster: 'assets/videos/short-02.jpg', duration: '0:36' },
     { format: 'short', src: 'assets/videos/short-03.mp4', poster: 'assets/videos/short-03.jpg', duration: '0:29' }
-  ],
-
-  // --- Avis -------------------------------------------------------------------
-  // image = capture du message Discord (assets/avis/legaasy.png)
-  // ou text = le message recopié. Un avis vide n'est pas affiché ;
-  // si aucun avis n'est rempli, la section Avis est masquée.
-  testimonials: [
-    { creator: 'Legaasy',   image: '', text: '' },
-    { creator: 'Komiaa',    image: '', text: '' },
-    { creator: 'Bramsbewz', image: '', text: '' }
   ]
 };

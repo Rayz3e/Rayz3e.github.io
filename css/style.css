@@ -195,17 +195,6 @@ p { margin: 0; }
 .chap.is-on .chap-fill { width: 100%; background: var(--violet); transition: width var(--svc-dur, 2.5s) linear; }
 .chap.is-on .chap-name { color: var(--text); font-weight: 600; }
 
-/* Testimonials */
-.testimonials { padding: 56px 0; }
-.testi-grid { display: grid; gap: 16px; }
-.testi { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 12px; }
-.testi img { border-radius: 10px; width: 100%; height: auto; }
-.testi-msg { background: #1E1F22; border-radius: 10px; padding: 12px; display: flex; gap: 10px; }
-.testi-ava { flex: none; width: 38px; height: 38px; border-radius: 50%; background: var(--violet); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; }
-.testi-body { display: flex; flex-direction: column; gap: 4px; }
-.testi-body strong { font-size: 14px; color: #F2F3F5; }
-.testi-body span { font-size: 14px; line-height: 1.5; color: #DBDEE1; }
-.testi-name { padding: 0 4px; font-family: var(--font-head); font-weight: 700; font-size: 14px; }
 
 /* FAQ */
 .faq { background: var(--surface); border-top: 1px solid var(--line); padding: 56px 0; }
@@ -263,7 +252,7 @@ p { margin: 0; }
   .band { padding: 20px 0; }
   .band-name { font-size: 28px; padding: 0 36px; }
   .band-sep { font-size: 20px; }
-  .works, .services, .testimonials, .faq, .contact, .about { padding: 88px 0; }
+  .works, .services, .faq, .contact, .about { padding: 88px 0; }
   .works-head { flex-direction: row; justify-content: space-between; align-items: flex-end; }
   .wall, .wall-col { gap: 24px; }
   .clip { height: 96px; }
@@ -273,7 +262,6 @@ p { margin: 0; }
   .tl-clips { gap: 8px; }
   .works-page-head { flex-direction: row; justify-content: space-between; align-items: flex-end; }
   .works-page-head h1 { font-size: 44px; }
-  .testi-grid { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
   .form-row { grid-template-columns: 1fr 1fr; }
   .form { padding: 32px; }
   .footer-row { flex-direction: row; justify-content: space-between; }

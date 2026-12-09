@@ -102,23 +102,6 @@
   } else { inView = true; }
   show(0); schedule();
 
-  /* ---------- Avis ---------- */
-  var testis = (C.testimonials || []).filter(function (t) { return t.image || t.text; });
-  if (testis.length) {
-    $('#avis').hidden = false;
-    var grid = $('#testi-grid');
-    testis.forEach(function (t) {
-      var card = el('figure', { class: 'testi' });
-      var body = t.image
-        ? '<img src="' + esc(t.image) + '" alt="Message Discord de ' + esc(t.creator) + '" loading="lazy">'
-        : '<div class="testi-msg"><span class="testi-ava" aria-hidden="true">' + esc((t.creator || '?').charAt(0).toUpperCase()) + '</span><div class="testi-body"><strong>' + esc(t.creator) + '</strong><span>' + esc(t.text) + '</span></div></div>';
-      card.innerHTML = body + '<figcaption class="testi-name">' + esc(t.creator) + '</figcaption>';
-      card.style.margin = '0';
-      grid.appendChild(card);
-    });
-  } else {
-    $$('[data-avis-link]').forEach(function (a) { a.hidden = true; });
-  }
 
   /* ---------- Copier dans le presse-papiers ---------- */
   function copy(text, btn, label) {
